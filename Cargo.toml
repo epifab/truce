@@ -173,7 +173,12 @@ wgpu = { version = "30", default-features = false, features = ["wgsl"] }
 # `crates/truce-vizia/` (its own Cargo workspace). Whatever patch
 # wiring vizia ends up needing belongs there, not here - keeping the
 # parent lockfile + iOS bake free of the vizia mess.
-baseview = { package = "baseview-truce", version = "0.2" }
+# integration-2: tracks epifab/baseview's x11-focus-on-click (X11
+# embedded editors take the keyboard focus on click, so text fields work
+# in Carla) until it is released. A git dependency, not a [patch], so
+# downstream projects building against this branch get it too. Restore
+# `version = "0.2.x"` before publishing: crates.io rejects git deps.
+baseview = { package = "baseview-truce", git = "https://github.com/epifab/baseview", branch = "x11-focus-on-click" }
 
 # Custom profile for shell-mode (hot-reload) builds. `cargo truce
 # install --shell` invokes `cargo build --profile shell --features

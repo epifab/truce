@@ -60,7 +60,12 @@ copypasta = "0.10"
 # we haven't wired up here yet. Non-iOS targets keep the full
 # stack; iOS gets the lightweight stub editor in `editor_ios.rs`.
 [target.'cfg(not(target_os = "ios"))'.dependencies]
-baseview = { package = "baseview-truce", version = "0.2" }
+# integration-2: tracks epifab/baseview's x11-focus-on-click (X11
+# embedded editors take the keyboard focus on click, so text fields work
+# in Carla) until it is released. A git dependency, not a [patch], so
+# downstream projects building against this branch get it too. Restore
+# `version = "0.2.x"` before publishing: crates.io rejects git deps.
+baseview = { package = "baseview-truce", git = "https://github.com/epifab/baseview", branch = "x11-focus-on-click" }
 wgpu = { version = "30", default-features = false, features = ["wgsl"] }
 pollster = "0.4"
 # Translate baseview key events into Slint key events. Pinned to the same
